@@ -1,0 +1,23 @@
+services:
+  assistant:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:////data/assistant.db
+    volumes:
+      - db_data:/data
+      # Mount credential files if they exist
+      - ./credentials.json:/app/credentials.json:ro
+      - ./token.json:/app/token.json
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  db_data:
