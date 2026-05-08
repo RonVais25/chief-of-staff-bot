@@ -86,7 +86,7 @@ Telegram ──► Bot Handler (python-telegram-bot)
 ### 1. Clone and install
 
 ```bash
-git clone <repo-url> chief-of-staff-bot
+git clone https://github.com/RonVais25/chief-of-staff-bot
 cd chief-of-staff-bot
 python -m venv .venv && source .venv/bin/activate
 pip install -e .
