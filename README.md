@@ -8,34 +8,34 @@ A self-hosted, single-user AI assistant that lives in Telegram and acts as your 
 
 ## ✨ Features
 
-### 🧠 Conversation Memory
+### Conversation Memory
 Remembers facts about you and maintains recent message history across sessions. Context persists in SQLite so nothing is lost between restarts.
 
-### 📧 Gmail Triage
+### Gmail Triage
 Runs on a configurable hourly schedule. Automatically classifies emails by priority (urgent, reply-needed, newsletter, FYI) and pre-drafts replies in your own writing voice — synthesised with Claude Opus from your past email history.
 
-### 📬 Reply Zero Tracking
+### Reply Zero Tracking
 Tracks two queues: emails you owe replies to, and emails waiting on someone else. Ask for a summary anytime with `/followups` or let it surface them proactively.
 
-### 📅 Meeting Prep Briefs
+### Meeting Prep Briefs
 Sends a Telegram message 15 minutes before each calendar event with relevant context — who's attending, recent email threads, and notes from your last interaction with those contacts.
 
-### 🔒 Inline Confirmation Buttons
+### Inline Confirmation Buttons
 Any action that sends, creates, or deletes something requires a tap-to-confirm in Telegram before it fires. Nothing happens automatically without your approval.
 
-### 👥 Contact Memory (Lightweight CRM)
+### Contact Memory (Lightweight CRM)
 Remembers people across conversations. Auto-updated from email and calendar activity — so it knows who you last talked to, about what, and when.
 
-### 🍎 Apple Reminders Mirror *(optional)*
+### Apple Reminders Mirror *(optional)*
 Syncs reminders to iCloud via CalDAV. Tasks created in Telegram show up on your iPhone, Mac, and Apple Watch automatically.
 
-### 🎙️ Voice & Media Support
+### Voice & Media Support
 Send voice messages and get voice replies. Transcription via `faster-whisper`, TTS via `piper-tts`. Also accepts photos (whiteboard, documents) and PDFs — Claude reasons about them natively.
 
-### 🔍 Web Search *(optional)*
+### Web Search *(optional)*
 Toggle with `/websearch on` — uses Anthropic's native web search for current events, weather, prices, and anything time-sensitive.
 
-### 💰 Daily Spend Cap
+### Daily Spend Cap
 Configurable ceiling on Anthropic API cost. Background jobs pause when exceeded; your chat still goes through, with a warning.
 
 ### ⚡ Multi-Model Architecture
@@ -138,7 +138,7 @@ Required scopes (authorised automatically during the OAuth flow):
 
 ---
 
-## 🍎 Apple Reminders *(optional)*
+## Apple Reminders *(optional)*
 
 Mirror bot-created reminders into iCloud so they appear natively on iPhone / Mac / Apple Watch.
 
@@ -154,7 +154,7 @@ Mirror bot-created reminders into iCloud so they appear natively on iPhone / Mac
 
 ---
 
-## 🌐 Web Search *(optional)*
+## Web Search *(optional)*
 
 ```
 ENABLE_WEB_SEARCH=true   # uses Anthropic native web_search, billed per query
@@ -164,9 +164,9 @@ Toggle at runtime: `/websearch on` or `/websearch off`
 
 ---
 
-## 🚢 Deployment
+## Deployment
 
-### Docker Compose *(easiest)*
+### Docker Compose 
 
 ```bash
 cp .env.example .env  # fill in your values
@@ -197,7 +197,7 @@ Logs are written to `~/Library/Logs/telegram-assistant.log`.
 
 ---
 
-## 🛠️ Operations
+## Operations
 
 ### Daily spend cap
 
@@ -290,15 +290,9 @@ chief-of-staff-bot/
 
 ---
 
-## 🔐 Security
+## Security
 
 This bot is designed for **single-user, self-hosted** deployment. Only Telegram user IDs listed in `ALLOWED_USER_IDS` can interact with it. No data is sent to third parties beyond the Anthropic API and your own Google account.
-
-Secrets checklist before pushing:
-- `.env` — gitignored ✅
-- `credentials.json` — gitignored ✅
-- `token.json` — gitignored ✅
-- `*.db` — gitignored ✅
 
 ---
 
